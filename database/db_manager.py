@@ -30,6 +30,15 @@ class DatabaseManager:
         if not DATABASE_URL:
             raise ValueError("DATABASE_URL environment variable not set. Please create a .env file.")
         
+        # For SQLite, ensure the directory exists
+        if DATABASE_URL.startswith('sqlite:///'):
+            db_path = DATABASE_URL.replace('sqlite:///', '')
+            if db_path.startswith('./'):
+                db_path = os.path.join(os.getcwd(), db_path[2:])
+            db_dir = os.path.dirname(db_path)
+            if db_dir and not os.path.exists(db_dir):
+                os.makedirs(db_dir, exist_ok=True)
+        
         self.engine = create_engine(DATABASE_URL)
         Base.metadata.create_all(self.engine)
         self.SessionLocal = sessionmaker(bind=self.engine)

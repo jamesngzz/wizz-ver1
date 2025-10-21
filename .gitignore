@@ -5,8 +5,20 @@
 **/.claude/
 CLAUDE.md
 
-**.env
-**.png
-**.md
+# Virtual environment
+venv/
+env/
+.venv/
 
+# Environment variables
+**.env
+
+# Images
+**.png
+
+# Markdown (except README)
+**.md
+!README.md
+
+# Temporary scripts
 delete_gradings.py

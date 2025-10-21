@@ -243,39 +243,15 @@ def list_submissions(exam_id: int):
         logger.exception("list_submissions failed: %s", ex)
         return []
 
-# --- HÀM KIỂM TRA MẬT KHẨU ---
+# --- HÀM KIỂM TRA MẬT KHẨU (DISABLED FOR LOCAL DEVELOPMENT) ---
 def check_password():
     """Returns `True` if the user had the correct password."""
-    try:
-        # Lấy khóa truy cập đã cấu hình trong Streamlit Secrets
-        correct_password = st.secrets["ACCESS_KEY"]
-    except KeyError:
-        # Nếu không có khóa nào được cấu hình, cho phép truy cập (hữu ích khi chạy local)
-        st.warning("🔑 Khóa truy cập chưa được thiết lập trong Secrets. Bỏ qua kiểm tra.")
-        return True
+    # For local development, always return True
+    # To enable password protection, set ACCESS_KEY in .streamlit/secrets.toml
+    return True
 
-    # Kiểm tra xem người dùng đã đăng nhập thành công trong session này chưa
-    if ss.get("password_correct", False):
-        return True
-
-    # Hiển thị form nhập mật khẩu
-    st.header("🔐 Yêu cầu Truy cập")
-    st.write("Vui lòng nhập khóa truy cập để sử dụng ứng dụng.")
-    with st.form("password_form"):
-        password = st.text_input("Khóa Truy Cập", type="password")
-        submitted = st.form_submit_button("Xác nhận")
-
-        if submitted:
-            if password == correct_password:
-                # Nếu mật khẩu đúng, lưu trạng thái và chạy lại app
-                ss["password_correct"] = True
-                st.rerun()
-            else:
-                st.error("😕 Khóa truy cập không chính xác. Vui lòng thử lại.")
-    return False
-
-# --- BỌC TOÀN BỘ APP TRONG HÀM KIỂM TRA MẬT KHẨU ---
-if check_password():
+# --- APP CONTENT (Password check disabled for local development) ---
+if True:  # check_password() disabled
     # ---------- Sidebar (Navigator + DB picker) — NO AUTO-APPLY ----------
     with st.sidebar:
         st.header("📋 Điều hướng nhanh")
